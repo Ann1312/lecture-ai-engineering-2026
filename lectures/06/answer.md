@@ -18,7 +18,19 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
-- やったこと：
+- 取り組んだレベル： 発展
+- やったこと：普段使っているCodexを対象に、MCPサーバーの設定方法を公式ドキュメントで調べ、演習の `app/mcp_servers.json` と比較した。
+  - 調査日：2026年11月29日
+  - 参照：[OpenAI公式ドキュメント「Model Context Protocol」](https://developers.openai.com/codex/mcp/)
+
 - 結果：
-- 気づき・疑問：
+
+  | 比較項目 | 演習のエージェント | Codex |
+  | --- | --- | --- |
+  | 設定を書く場所 | `app/mcp_servers.json` にJSON形式で書く。 | ユーザー設定の `~/.codex/config.toml`、またはプロジェクト内の `.codex/config.toml` にTOML形式で書く。 |
+  | コマンドで起動する方法 | `mcpServers` 内の `fetch` に、`command` で `uvx` を、`args` で起動時の引数を指定する。 | `[mcp_servers.fetch]` の下に `command = "uvx"` と `args` を書く。 |
+  | URLで接続する方法 | `mcpServers` 内の `aws` に、`url` でAWS Knowledgeの接続先を指定する。 | `[mcp_servers.aws]` の下に `url = "https://knowledge-mcp.global.api.aws"` と書く。 |
+  | 設定が有効になる範囲 | `app/mcp_agent.py` が設定ファイルを読み込んだときに有効になる。 | ユーザー設定はプロジェクトをまたいで使える。プロジェクト設定は、そのプロジェクトを信頼済みにすると有効になる。 |
+
+- 気づき・疑問：演習で学んだ「手元で起動するなら `command`、外部で動いているサーバーに接続するなら `url`」という考え方は、Codexにも当てはまった。Codexではさらに、同じAWS Knowledgeサーバーでも、設定を書く場所によって、講座のプロジェクトだけで使うか、ほかのプロジェクトでも使うかを選べることが分かった。
+
