@@ -12,7 +12,7 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
-- やったこと：
-- 結果：
-- 気づき・疑問：
+- 取り組んだレベル：発展
+- やったこと：GitHub Actions に品質ゲートを追加し、出典の指示を削除した変更で確認用 PR #11 を作った。その後、削除を取り消して同じ PR で再実行した。
+- 結果：指示を削除したときは、段階0のテスト28件が通ったが、段階1では3ケースすべてが「出典」と「根拠の回」で不合格になった。指示を戻すと両段階が通り、出典付与率は0%から100%に戻った。確認後、PR #11 はマージせずに閉じた。
+- 気づき・疑問：Actions のログを見ると、出典の指示を削除した変更は通常のテストを通過したものの、回答の出典を確認する段階で不合格になったことが分かった。そこで、品質ゲートで不合格になった変更のマージを防ぐにはどうすればよいかを調べた。マージ先のブランチで「Require status checks to pass before merging」を有効にし、品質ゲートを必須チェックに指定すればよいことを確認した。[GitHub Docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging)
